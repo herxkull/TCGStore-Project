@@ -1,0 +1,41 @@
+@HostAddress = http://localhost:5076
+
+### 1. Ver todo el inventario
+GET {{HostAddress}}/api/inventory
+Accept: application/json
+
+### 2. Buscar solo el inventario con ID 1
+GET {{HostAddress}}/api/inventory/1
+Accept: application/json
+
+### 3. Agregar nuevo stock (POST)
+# Vamos a agregar otro Charizard pero en estado "HP" (Heavily Played)
+POST {{HostAddress}}/api/inventory
+Content-Type: application/json
+
+{
+  "cardId": 2,
+  "condition": "HP",
+  "language": "English",
+  "isFoil": false,
+  "currentPrice": 45.50,
+  "stockQuantity": 2
+}
+
+### 4. Modificar el precio de ese Charizard (PUT)
+# Asumiendo que el Charizard anterior se guardó con el ID 4
+PUT {{HostAddress}}/api/inventory/4
+Content-Type: application/json
+
+{
+  "inventoryId": 4,
+  "cardId": 2,
+  "condition": "HP",
+  "language": "English",
+  "isFoil": false,
+  "currentPrice": 40.00,
+  "stockQuantity": 2
+}
+
+### 5. Borrar el registro (DELETE)
+DELETE {{HostAddress}}/api/inventory/4
